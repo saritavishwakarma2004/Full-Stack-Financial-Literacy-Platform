@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceLearn - Quiz Window</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: #f8fafc; color: #1e293b; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        
+        .quiz-container { background: white; max-width: 600px; width: 100%; border-radius: 16px; padding: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #e2e8f0; }
+        .quiz-title { font-size: 20px; font-weight: 700; color: #22c55e; }
+        .timer { font-weight: 600; color: #ef4444; background: #fee2e2; padding: 6px 12px; border-radius: 20px; font-size: 14px; }
+        
+        .question-box { font-size: 18px; font-weight: 600; margin-bottom: 20px; line-height: 1.5; }
+        .options-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+        
+        .option-btn { width: 100%; padding: 14px 20px; text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+        .option-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+        .option-btn.selected { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+        
+        .quiz-footer { display: flex; justify-content: space-between; align-items: center; }
+        .progress-text { font-size: 14px; color: #64748b; font-weight: 500; }
+        .btn-next { background: #22c55e; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+        .btn-next:hover { background: #16a34a; }
+        .btn-next:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+        /* Result Screen Styles */
+        .result-screen { text-align: center; display: none; }
+        .result-icon { font-size: 60px; color: #eab308; margin-bottom: 15px; }
+        .score-text { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+        .btn-home { display: inline-block; margin-top: 20px; background: #1e293b; color: white; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <div id="quiz-box">
+            <div class="quiz-header">
+                <span class="quiz-title" id="category-title">Loading Quiz...</span>
+                <span class="timer"><i class="fa-regular fa-clock"></i> <span id="time-left">60</span>s</span>
+            </div>
+            
+            <div class="question-box" id="question-text">
+                Question text will appear here?
+            </div>
+            
+            <div class="options-list" id="options-container">
+                </div>
+            
+            <div class="quiz-footer">
+                <span class="progress-text" id="progress-text">Question 1 of 5</span>
+                <button class="btn-next" id="next-btn" onclick="nextQuestion()" disabled>Next Question</button>
+            </div>
+        </div>
+
+        <div id="result-box" class="result-screen">
+            <div class="result-icon"><i class="fa-solid fa-trophy"></i></div>
+            <h2>Quiz Completed!</h2>
+            <p class="score-text">You Scored: <span id="final-score">0</span> / <span id="total-questions">0</span></p>
+            <p id="feedback-text" style="color: #64748b; margin-bottom: 15px;"></p>
+            <a href="index.html" class="btn-home">Back to Dashboard</a>
+        </div>
+    </div>
+
+    <script src="quiz-engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceLearn - Test Your Financial Knowledge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">FinanceLearn</div>
+        <nav class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Courses</a>
+            <a href="#" class="active">Quiz</a>
+            <a href="#">Articles</a>
+        </nav>
+        <div class="nav-auth" id="navAuthSection">
+    <button class="btn-lang">EN <i class="fa-solid fa-chevron-down"></i></button>
+    <button class="btn-login" onclick="openAuthModal('login')">Login</button>
+    <button class="btn-signup" onclick="openAuthModal('signup')">Sign Up</button>
+</div>
+    </header>
+
+    <div class="main-container">
+        
+        <aside class="sidebar">
+            <div class="card progress-card">
+                <div class="card-header-profile">
+                    <div class="avatar-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <div>
+                        <h3>Your Progress</h3>
+                        <p class="sub-text">Level 5 · Intermediate</p>
+                    </div>
+                </div>
+                <div class="progress-bar-wrapper">
+                    <div class="progress-text"><span>Overall Progress</span> <span>80%</span></div>
+                    <div class="progress-bg"><div class="progress-fill" style="width: 80%;"></div></div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-num color-green">24</span>
+                        <span class="stat-label">Quizzes Completed</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num color-blue">87%</span>
+                        <span class="stat-label">Average Score</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card achievements-card">
+                <h3>Recent Achievements</h3>
+                <div class="achievement-item">
+                    <span class="badge gold"><i class="fa-solid fa-medal"></i></span>
+                    <div>
+                        <p class="bold-text">Banking Expert</p>
+                        <p class="sub-text">Scored 95% in Banking Quiz</p>
+                    </div>
+                </div>
+                <div class="achievement-item">
+                    <span class="badge silver"><i class="fa-solid fa-bolt"></i></span>
+                    <div>
+                        <p class="bold-text">Quick Learner</p>
+                        <p class="sub-text">Completed 3 quizzes today</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card leaderboard-card">
+                <h3>Leaderboard</h3>
+                <div class="leaderboard-item">
+                    <span>1. Sarah Johnson</span>
+                    <span class="pts">2,450 pts</span>
+                </div>
+                <div class="leaderboard-item">
+                    <span>2. Michael Chen</span>
+                    <span class="pts">2,300 pts</span>
+                </div>
+                <div class="leaderboard-item current-user">
+                    <span>3. You</span>
+                    <span class="pts">2,240 pts</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            
+            <section class="hero">
+                <h1>Test Your Financial Knowledge</h1>
+                <p>Challenge yourself with interactive quizzes covering banking, investment, insurance, and loans. Track your progress and earn certificates.</p>
+            </section>
+
+            <section class="quiz-section">
+                <div class="section-header">
+                    <h2>Quiz Dashboard</h2>
+                    <div class="filter-tabs">
+                        <button class="tab active">All</button>
+                        <button class="tab">Beginner</button>
+                        <button class="tab">Intermediate</button>
+                        <button class="tab">Advanced</button>
+                    </div>
+                </div>
+
+                <div class="quiz-grid">
+                    <div class="quiz-card">
+                        <div class="quiz-icon bg-light-green"><i class="fa-solid fa-building-columns color-green"></i></div>
+                        <div class="tags"><span class="tag green">Beginner</span><span class="tag orange">Intermediate</span><span class="tag red">Advanced</span></div>
+                        <h3>Banking Fundamentals</h3>
+                        <p>Test your knowledge of banking services, account types, interest rates, and financial products.</p>
+                        <div class="quiz-meta">15 Questions · 20 minutes · Completion: 85%</div>
+                        <button class="btn-start btn-green" onclick="startQuiz('banking')">Start Banking Quiz</button>
+                    </div>
+
+                    <div class="quiz-card">
+                        <div class="quiz-icon bg-light-blue"><i class="fa-solid fa-chart-line color-blue"></i></div>
+                        <div class="tags"><span class="tag green">Beginner</span><span class="tag orange">Intermediate</span><span class="tag red">Advanced</span></div>
+                        <h3>Investment Basics</h3>
+                        <p>Learn about stocks, mutual funds, bonds, and portfolio management strategies.</p>
+                        <div class="quiz-meta">20 Questions · 25 minutes · Completion: 62%</div>
+                        <button class="btn-start btn-blue" onclick="startQuiz('investment')">Start Investment Quiz</button>
+                    </div>
+
+                    <div class="quiz-card">
+                        <div class="quiz-icon bg-light-green"><i class="fa-solid fa-shield-halved color-green"></i></div>
+                        <div class="tags"><span class="tag green">Beginner</span><span class="tag orange">Intermediate</span><span class="tag red">Advanced</span></div>
+                        <h3>Insurance Concepts</h3>
+                        <p>Understand life insurance, health insurance, and risk management principles.</p>
+                        <div class="quiz-meta">12 Questions · 15 minutes · Completion: 45%</div>
+                        <button class="btn-start btn-green" onclick="startQuiz('insurance')">Start Insurance Quiz</button>
+                    </div>
+
+                    <div class="quiz-card">
+                        <div class="quiz-icon bg-light-blue"><i class="fa-solid fa-hand-holding-dollar color-blue"></i></div>
+                        <div class="tags"><span class="tag green">Beginner</span><span class="tag orange">Intermediate</span><span class="tag red">Advanced</span></div>
+                        <h3>Loan Essentials</h3>
+                        <p>Master the concepts of personal loans, home loans, and credit management.</p>
+                        <div class="quiz-meta">18 Questions · 22 minutes · Completion: 73%</div>
+                        <button class="btn-start btn-blue" onclick="startQuiz('loan')">Start Loans Quiz</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card analytics-section">
+                <h2>Performance Analytics</h2>
+                <div class="analytics-grid">
+                    <div class="chart-box">
+                        <h4>Score Trends</h4>
+                        <div class="chart-container" style="position: relative; height:200px; width:100%; margin-top: 15px;">
+                            <canvas id="scoreTrendsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-box">
+                        <h4>Category Performance</h4>
+                        <div class="dummy-chart donut-chart">
+                            <div class="donut-hole"><p>Stats</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card results-section">
+                <h2>Recent Quiz Results</h2>
+                <div class="result-row">
+                    <div class="result-info">
+                        <div class="icon-mini bg-light-green"><i class="fa-solid fa-building-columns color-green"></i></div>
+                        <div><p class="bold-text">Banking Fundamentals - Advanced</p><p class="sub-text">Completed 2 hours ago</p></div>
+                    </div>
+                    <div class="score-status green-text">95% <br><span class="sub-text">14/15 correct</span></div>
+                </div>
+                <div class="result-row">
+                    <div class="result-info">
+                        <div class="icon-mini bg-light-blue"><i class="fa-solid fa-chart-line color-blue"></i></div>
+                        <div><p class="bold-text">Investment Basics - Intermediate</p><p class="sub-text">Completed yesterday</p></div>
+                    </div>
+                    <div class="score-status blue-text">88% <br><span class="sub-text">17/20 correct</span></div>
+                </div>
+            </section>
+
+            <section class="card certificates-section">
+                <h2>Earned Certificates</h2>
+                <div class="cert-grid">
+                    <div class="cert-card text-center">
+                        <div class="cert-icon gold"><i class="fa-solid fa-award"></i></div>
+                        <h4>Banking Expert</h4>
+                        <p class="sub-text">Achieved 90%+ in all Banking quizzes</p>
+                        <a href="#" class="download-link">Download Certificate</a>
+                    </div>
+                    <div class="cert-card text-center">
+                        <div class="cert-icon blue"><i class="fa-solid fa-award"></i></div>
+                        <h4>Investment Specialist</h4>
+                        <p class="sub-text">Mastered Investment fundamentals</p>
+                        <a href="#" class="download-link">Download Certificate</a>
+                    </div>
+                    <div class="cert-card text-center locked">
+                        <div class="cert-icon grey"><i class="fa-solid fa-lock"></i></div>
+                        <h4>Financial Advisor</h4>
+                        <p class="sub-text">Complete all categories to unlock</p>
+                        <a href="#" class="download-link disabled">Locked</a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3 class="logo">FinanceLearn</h3>
+                <p>Making financial education accessible and engaging for everyone, everywhere.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <p><a href="#">Banking Quiz</a></p>
+                <p><a href="#">Investment Quiz</a></p>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <p><a href="#">Help Center</a></p>
+                <p><a href="#">Feedback</a></p>
+            </div>
+            <div>
+                <h4>Newsletter</h4>
+                <input type="email" placeholder="Enter your email">
+                <button class="btn-signup">Subscribe</button>
+            </div>
+        </div>
+        <hr>
+        <p class="text-center sub-text" style="margin-top: 20px;">&copy; 2026 FinanceLearn. All rights reserved.</p>
+    </footer>
+
+
+    <div id="loginModal" class="modal-overlay" style="display: none;">
+    <div class="auth-modal">
+        <div class="modal-header">
+            <h3>Login to FinanceLearn</h3>
+            <button class="close-modal-btn" onclick="closeAuthModal('login')">&times;</button>
+        </div>
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="input-group">
+                <label for="loginUser">Username</label>
+                <input type="text" id="loginUser" placeholder="Enter username" required>
+            </div>
+            <div class="input-group">
+                <label for="loginPass">Password</label>
+                <input type="password" id="loginPass" placeholder="Enter password" required>
+            </div>
+            <p id="loginError" class="auth-error-text" style="color: red; display: none; margin-bottom: 10px; font-size: 14px;"></p>
+            <button type="submit" class="auth-submit-btn btn-blue">Sign In</button>
+        </form>
+        <p class="auth-switch-text" style="margin-top: 15px; text-align: center; font-size: 14px;">
+            Don't have an account? <a href="#" onclick="switchModal('login', 'signup')">Sign Up here</a>
+        </p>
+    </div>
+</div>
+
+<div id="signupModal" class="modal-overlay" style="display: none;">
+    <div class="auth-modal">
+        <div class="modal-header">
+            <h3>Create New Account</h3>
+            <button class="close-modal-btn" onclick="closeAuthModal('signup')">&times;</button>
+        </div>
+        <form id="signupForm" onsubmit="handleSignup(event)">
+            <div class="input-group">
+                <label for="signupUser">Choose Username</label>
+                <input type="text" id="signupUser" placeholder="Enter unique username" required>
+            </div>
+            <div class="input-group">
+                <label for="signupPass">Set Password</label>
+                <input type="password" id="signupPass" placeholder="Enter secure password" required>
+            </div>
+            <p id="signupError" class="auth-error-text" style="color: red; display: none; margin-bottom: 10px; font-size: 14px;"></p>
+            <button type="submit" class="auth-submit-btn btn-green">Create Account</button>
+        </form>
+        <p class="auth-switch-text" style="margin-top: 15px; text-align: center; font-size: 14px;">
+            Already have an account? <a href="#" onclick="switchModal('signup', 'login')">Login here</a>
+        </p>
+    </div>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
